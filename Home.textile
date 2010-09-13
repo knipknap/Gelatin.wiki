@@ -1,6 +1,6 @@
 h1. Converting Text to XML, JSON, or YAML
 
-Gelatin is a combined lexer, parser, and output generator. It is a simple language for converting text into a structured formats.
+Gelatin turns your text soup into something solid. It is a combined lexer, parser, and output generator. It is a simple language for converting text into a structured formats.
 
 h1. Example
 
