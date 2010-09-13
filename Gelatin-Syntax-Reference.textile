@@ -143,6 +143,10 @@ h3. out.enqueue_on_add(REGEX, PATH[, STRING])
 
 Like out.enqueue_before(), but is executed after the given regular expression matches the input and the next node is added to the output.
 
+h3. out.clear_queue()
+
+Removes any items from the queue that were previously queued using the out.enqueue_*() functions.
+
 
 h2. Control Functions
 
