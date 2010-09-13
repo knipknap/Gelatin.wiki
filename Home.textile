@@ -63,7 +63,9 @@ The some for JSON or YAML:
 bc. gel -s mysyntax.gel -f json input.txt
 gel -s mysyntax.gel -f yaml input.txt
 
-You may also use the Python API:
+h2. Using Gelatin as a Python Module
+
+Gelatin also provides a Python API for transforming the text:
 
 bc.. from Gelatin          import generator
 from Gelatin.parser   import Parser
