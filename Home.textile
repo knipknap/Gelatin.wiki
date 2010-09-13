@@ -74,7 +74,7 @@ The following command converts the input to XML:
 
 bc. gel -s mysyntax.gel input.txt
 
-The some for JSON or YAML:
+The same for JSON or YAML:
 
 bc. gel -s mysyntax.gel -f json input.txt
 gel -s mysyntax.gel -f yaml input.txt
