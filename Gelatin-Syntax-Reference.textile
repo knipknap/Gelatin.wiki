@@ -152,16 +152,16 @@ h2. Control Functions
 
 h3. do.skip()
 
-Skip the current match and jump back to the top of the grammar block.
+Skip the current match and jump back to the top of the current grammar block.
 
 h3. do.next()
 
-Skip the current match and continue with the next match statement without jumping back to the top of the grammar block.
+Skip the current match and continue with the next match statement without jumping back to the top of the current grammar block.
 This function is rarely used and probably not what you want. Instead, use do.skip() in almost all cases, unless it is for some performance-specific hacks.
 
 h3. do.return()
 
-Immediately leave the current grammar block and return to the calling function. When used at the top level (i.e. in the "input" grammar), stop the parsing.
+Immediately leave the current grammar block and return to the calling function. When used at the top level (i.e. in the "input" grammar), stop parsing.
 
 h3. do.say(STRING)
 
