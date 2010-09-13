@@ -29,18 +29,25 @@ define fieldname /\w+/
 define value /[^\r\n,]/
 define field_end /[\r\n,]/
 
-grammar user:
+grammar user_statements:
     match nl:
-        do.return()
+        do.next()
     match ws:
         do.next()
     match fieldname ':' ws value field_end:
         out.add('$0', '$3')
+    do.return()
+
+grammar user:
+    match 'Name:' ws value field_end
+       ws 'Lastname:' ws value nl:
+        out.enter('user?firstname="$2"&lastname="$7"')
+        user_statements()
+    do.return()
 
 # The grammar named "input" is the entry point for the converter.
 grammar input:
-    match 'User' nl '----':
-        out.enter('user')
+    match 'User' nl '----' nl:
         user()
 
 p. Explanation:
@@ -51,6 +58,19 @@ p. Explanation:
 # *out.add('$0', '$3')* creates a node in the XML (or JSON, or YAML). The name of the node is the value of the first matched field (the fieldname, in this case). The data of the node is the value of the fourth matched field.
 # *out.enter('user')* creates a "user" node in the output and selects it such that all following "add" statements generate output relative to the "user" node. Gelatin automatically leaves the user node upon leaving the match statement.
 # *user()* calls the grammar named "user".
+
+This produces the following output:
+
+bc. <xml>
+  <user lastname="Doe" firstname="John">
+    <office>1st Ave</office>
+    <birth-date>1978-01-01</birth-date>
+  </user>
+  <user lastname="Foo" firstname="Jane">
+    <office>2nd Ave</office>
+    <birth-date>1970-01-01</birth-date>
+  </user>
+</xml>
 
 h2. Starting the transformation
 
