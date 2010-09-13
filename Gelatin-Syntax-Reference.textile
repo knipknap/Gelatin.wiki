@@ -44,6 +44,8 @@ This type describes a Python regular expression. The expression MUST NOT extract
 bc. /^(test|foo|bar)$/         # invalid!
 /^(?:test|foo|bar)$/       # valid
 
+If you are trying to extract a substring, use a match statement with multiple fields instead.
+
 
 h2. Statements
 
@@ -151,6 +153,7 @@ Skip the current match and jump back to the top of the grammar block.
 h3. do.next()
 
 Skip the current match and continue with the next match statement without jumping back to the top of the grammar block.
+This function is rarely used and probably not what you want. Instead, use do.skip() in almost all cases, unless it is for some performance-specific hacks.
 
 h3. do.return()
 
