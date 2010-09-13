@@ -82,3 +82,19 @@ h3. Matching Multiple Values
 bc. match /# .*[\r\n]/
     | '/*' /[^\r\n]/ '*/' nl:
     do.skip()
+
+h3. Grammar Inheritance
+
+A grammar that uses inheritance executes the inherited match statements before trying it's own:
+
+bc.. grammar default:
+    match nl:
+        do.return()
+    match ws:
+        do.next()
+
+grammar user(default):
+    match fieldname ':' ws value field_end:
+        out.add('$0', '$3')
+
+p. In this case, the _user_ grammar inherits the whitespace rules from the _default_ grammar.
