@@ -75,7 +75,7 @@ bc. grammar input:
 h3. Skipping Values
 
 bc. match /# .*[\r\n]/:
-        do.skip()
+    do.skip()
 
 h3. Matching Multiple Values
 
