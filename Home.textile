@@ -56,12 +56,31 @@ h2. Starting the transformation
 
 The following command converts the input to XML:
 
-bc. ./gel -s mysyntax.gel input.txt
+bc. gel -s mysyntax.gel input.txt
 
 The some for JSON or YAML:
 
-bc. ./gel -s mysyntax.gel -f json input.txt
-./gel -s mysyntax.gel -f yaml input.txt
+bc. gel -s mysyntax.gel -f json input.txt
+gel -s mysyntax.gel -f yaml input.txt
+
+You may also use the Python API:
+
+bc.. from Gelatin          import generator
+from Gelatin.parser   import Parser
+from Gelatin.compiler import SyntaxCompiler
+
+# Read input files.
+gel   = open('syntax.gel').read()
+input = open('input.txt').read()
+
+# Parse your .gel file.
+parser  = Parser()
+context = parser.parse(gel, SyntaxCompiler())
+
+# Convert your input file to XML.
+builder = generator.Xml()
+context.parse(input, builder)
+print builder.serialize()
 
 h2. Advanced Usage
 
