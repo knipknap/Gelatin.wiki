@@ -25,30 +25,26 @@ bc.. # Define commonly used data types. This is optional, but
 # expressions in the grammar.
 define nl /[\r\n]/
 define ws /\s+/
-define fieldname /\w+/
-define value /[^\r\n,]/
-define field_end /[\r\n,]/
-
-grammar user_statements:
-    match nl:
-        do.next()
-    match ws:
-        do.next()
-    match fieldname ':' ws value field_end:
-        out.add('$0', '$3')
-    do.return()
+define fieldname /[\w ]+/
+define value /[^\r\n,]+/
+define field_end /[\r\n,] */
 
 grammar user:
-    match 'Name:' ws value field_end
-       ws 'Lastname:' ws value nl:
-        out.enter('user?firstname="$2"&lastname="$7"')
-        user_statements()
-    do.return()
+    match 'Name:' ws value field_end:
+        out.add_attribute('.', 'firstname', '$2')
+    match 'Lastname:' ws value field_end:
+        out.add_attribute('.', 'lastname',  '$2')
+    match fieldname ':' ws value field_end:
+        out.add('$0', '$3')
+    match nl:
+        do.return()
 
 # The grammar named "input" is the entry point for the converter.
 grammar input:
     match 'User' nl '----' nl:
+        out.open('user')
         user()
+        out.leave()
 
 p. Explanation:
 
@@ -87,30 +83,34 @@ h2. Using Gelatin as a Python Module
 
 Gelatin also provides a Python API for transforming the text:
 
-bc.. from Gelatin          import generator
-from Gelatin.parser   import Parser
-from Gelatin.compiler import SyntaxCompiler
-
-# Read input files.
-gel   = open('syntax.gel').read()
-input = open('input.txt').read()
+bc.. from Gelatin      import generator
+from Gelatin.util import compile
 
 # Parse your .gel file.
-parser  = Parser()
-context = parser.parse(gel, SyntaxCompiler())
+syntax = compile('syntax.gel')
 
 # Convert your input file to XML.
 builder = generator.Xml()
-context.parse(input, builder)
+syntax.parse('input.txt', builder)
 print builder.serialize()
 
 h2. Advanced Usage
 
 h3. Generating XML attributes
 
+There are two way for creating an attribute. The first for uses URL notation for adding a node with an attribute:
+
 bc. grammar input:
     match 'User' nl '----' nl 'Name:' ws value field_end:
         out.enter('user?name="$6"')
+        user()
+
+The second, equivalent way calls add_attribute() explicitely:
+
+bc. grammar input:
+    match 'User' nl '----' nl 'Name:' ws value field_end:
+        out.enter('user')
+        out.add_attribute('.', 'name', '$6')
         user()
 
 h3. Skipping Values
