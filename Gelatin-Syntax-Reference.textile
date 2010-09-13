@@ -77,6 +77,18 @@ h3. out.leave()
 Removes the top node from the stack of selected nodes.
 Each call to out.open() or out.enter() should be followed by exactly one call to out.leave().
 
+h3. out.enqueue_before(REGEX, PATH[, STRING])
+
+Like out.add(), but is not immediately executed. Instead, it is executed as soon as the given regular expression matches the input, regardless of the grammar in which the match occurs.
+
+h3. out.enqueue_after(REGEX, PATH[, STRING])
+
+Like out.enqueue_before(), but is executed after the given regular expression matches the input and the next match statement was processed.
+
+h3. out.enqueue_on_add(REGEX, PATH[, STRING])
+
+Like out.enqueue_before(), but is executed after the given regular expression matches the input and the next node is added to the output.
+
 
 h2. Control Functions
 
@@ -95,3 +107,7 @@ Immediately leave the current grammar block and return the the calling function.
 h3. do.say(STRING)
 
 Prints the given string to stdout, with additional debug information.
+
+h3. do.fail(STRING)
+
+Like do.say(), but immediately terminates with an error.
