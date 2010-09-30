@@ -98,7 +98,7 @@ h2. Advanced Usage
 
 h3. Generating XML attributes
 
-There are two way for creating an attribute. The first is using URL notation within a node name:
+There are two ways for creating an attribute. The first is using URL notation within a node name:
 
 bc. grammar input:
     match 'User' nl '----' nl 'Name:' ws value field_end:
