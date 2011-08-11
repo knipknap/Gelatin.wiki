@@ -117,7 +117,11 @@ bc. <parent>
 
 h3. out.add(PATH[, STRING])
 
-Like out.create(), but only creates the nodes in the given path if they do not already exist.
+Like out.create(), but replaces the nodes in the given path if they already exist.
+
+h3. out.add(PATH[, STRING])
+
+Like out.create(), but appends the string to the text of the existing node if it already exists.
 
 h3. out.add_attribute(PATH, NAME, STRING)
 
