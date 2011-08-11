@@ -115,7 +115,7 @@ bc. <parent>
     <child name="test">hello world</child>
 </parent>
 
-h3. out.add(PATH[, STRING])
+h3. out.replace(PATH[, STRING])
 
 Like out.create(), but replaces the nodes in the given path if they already exist.
 
