@@ -2,6 +2,8 @@ h1. Converting Text to XML, JSON, or YAML
 
 Gelatin turns your text soup into something solid. It is a combined lexer, parser, and output generator. It is a simple language for converting text into a structured formats.
 
+Please check the examples below or have a look at the [[Gelatin Syntax Reference]].
+
 h1. Example
 
 Suppose you want to convert the following text file to XML:
