@@ -82,6 +82,10 @@ bc. match 'foo' '[0-9]' /[\r\n]/
     | 'foobar' /[A-Z]/ /[\r\n]/:
     do.say('Match was: $1!')
 
+h3. imatch STRING|REGEX|VARNAME ...
+
+"imatch" statements are like "match" statements, except that matching is case-insensitive.
+
 h3. when STRING|REGEX|VARNAME ...
 
 "when" statements are like "match" statements, with the difference that upon a match, the string is not consumed from the input stream. In other words, the current position in the document is not advanced, even when a match is found.
