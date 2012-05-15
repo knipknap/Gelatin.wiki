@@ -108,7 +108,8 @@ h2. Output Generating Functions
 
 h3. out.create(PATH[, STRING])
 
-Creates the nodes (and attributes) in the given path, regardless of whether or not they already exist. In other words, using this function twice will lead to duplicates.
+Creates the leaf node (and attributes) in the given path, regardless of whether or not it already exists. In other words, using this function twice will lead to duplicates.
+If the given path contains multiple elements, the parent nodes are only created if the do not yet exist.
 If the STRING argument is given, the new node is also assigned the string as data. In other words, the following function call:
 
 bc. out.create('parent/child?name="test"', 'hello world')
@@ -116,6 +117,18 @@ bc. out.create('parent/child?name="test"', 'hello world')
 leads to the following XML output:
 
 bc. <parent>
+    <child name="test">hello world</child>
+</parent>
+
+Using the same call again, like so:
+
+bc. out.create('parent/child?name="test"', 'hello world')
+out.create('parent/child?name="test"', 'hello world')
+
+the resulting XML would look like this:
+
+bc. <parent>
+    <child name="test">hello world</child>
     <child name="test">hello world</child>
 </parent>
 
