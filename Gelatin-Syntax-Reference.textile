@@ -150,7 +150,7 @@ Like out.create(), but also selects the addressed node, such that the PATH of al
 
 h3. out.enter(PATH[, STRING])
 
-Like out.enter(), but only creates the nodes in the given path if they do not already exist.
+Like out.open(), but only creates the nodes in the given path if they do not already exist.
 
 h3. out.enqueue_before(REGEX, PATH[, STRING])
 
