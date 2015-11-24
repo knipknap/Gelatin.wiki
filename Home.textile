@@ -46,7 +46,6 @@ grammar input:
     match 'User' nl '----' nl:
         out.open('user')
         user()
-        out.leave()
 
 p. Explanation:
 
